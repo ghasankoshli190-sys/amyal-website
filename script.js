@@ -115,69 +115,192 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // قائمة المدن والأسعار (عدّل الأسعار والمدن حسب تسعيرة شركة أميال)
-  const shippingRates = [
-    { city: "طرابلس", price: "10 د.ل", days: "خلال 24 ساعة" },
-    { city: "الزاوية", price: "15 د.ل", days: "24 - 48 ساعة" },
-    { city: "مصراتة", price: "20 د.ل", days: "24 - 48 ساعة" },
-    { city: "بنغازي", price: "25 د.ل", days: "48 - 72 ساعة" },
-    { city: "سبها", price: "35 د.ل", days: "2 - 4 أيام" }
-  ];
+// قائمة أسعار التوصيل - شركة أميال
+const deliveryPrices = {
+  "طرابلس المركز": 10,
+  "النوفليين": 10,
+  "بن عاشور": 10,
+  "شارع الظل": 10,
+  "شارع الزاوية": 10,
+  "شارع السيدي": 10,
+  "شارع النصر": 10,
+  "شارع الجمهورية": 10,
+  "الصريم": 10,
+  "المنصورة": 10,
+  "زاوية الدهماني": 10,
+  "الظهرة": 10,
+  "ابوسته": 10,
+  "باب تاجوراء": 10,
+  "جامع الصقع": 10,
+  "راس حسن": 10,
+  "سيدي المصري": 10,
+  "حي دمشق": 10,
+  "باب بن غشير": 10,
+  "حي الاندلس": 10,
+  "قرجي": 10,
+  "زناتة": 15,
+  "الهاني": 15,
+  "سوق الجمعة": 15,
+  "2026-06-11 00:00:00": 15,
+  "عرادة": 15,
+  "الفرناج": 15,
+  "السبعة": 15,
+  "تاجوراء": 15,
+  "عين زارة": 15,
+  "طريق المستل": 15,
+  "السدرة": 15,
+  "طريق الشوك": 15,
+  "الهضبة الخضراء": 15,
+  "الهضبة البدري": 15,
+  "الهضبة القاسي": 15,
+  "الهضبة الشرقية": 15,
+  "صلاح الدين": 15,
+  "ابوسليم": 15,
+  "المشروع": 15,
+  "غرغور": 15,
+  "قدح": 15,
+  "الدريبي": 15,
+  "الرياضية": 15,
+  "الحي الإسلامي": 15,
+  "غوط الشعال": 15,
+  "السياحية": 15,
+  "ابونواس": 15,
+  "قرقارش": 15,
+  "جنزور": 15,
+  "السراج": 15,
+  "طريق المطار": 15,
+  "ولي العهد": 15,
+  "حي الزهور": 15,
+  "حي الانتصار": 15,
+  "وادي الربيع": 20,
+  "النشيع": 20,
+  "الباعيش": 20,
+  "الخلة": 20,
+  "الجدادعة": 20,
+  "الكحيلي": 20,
+  "الكريمية": 20,
+  "الدعوة الإسلامية": 20,
+  "النجيلة": 20,
+  "صياد": 20,
+  "ورشفانة": 20,
+  "الماية": 20,
+  "الزهراء": 20,
+  "العزيزية": 20,
+  "الساعدية": 20,
+  "قصر بن غشير": 20,
+  "السبيعة": 20,
+  "سوق الخميس امسيحل": 20,
+  "سوق السبت": 20,
+  "الاحياء البرية": 20,
+  "الزاوية": 20,
+  "صرمان": 20,
+  "العجيلات": 25,
+  "صبراتة": 25,
+  "زوارة": 30,
+  "الجميل": 30,
+  "رقدالين": 35,
+  "زلطن": 35,
+  "القربوللي": 20,
+  "قصر خيار": 20,
+  "العلوص": 20,
+  "الخمس": 20,
+  "زليتن": 20,
+  "مصراتة": 20,
+  "سرت": 30,
+  "تاورغاء": 30,
+  "مسلاتة": 25,
+  "ترهونة": 30,
+  "بني وليد": 30,
+  "بنغازي": 30,
+  "اجدابيا": 30,
+  "المرج": 30,
+  "توكره": 30,
+  "قمّينس": 30,
+  "سلوق": 30,
+  "شحات": 35,
+  "البيضاء": 35,
+  "سوسة": 35,
+  "رأس لانوف": 35,
+  "البريقة": 35,
+  "بن جواد": 35,
+  "طبرق": 40,
+  "درنة": 40,
+  "القبة": 40,
+  "الأبرق": 40,
+  "الأبيار": 40,
+  "جالو": 40,
+  "أوجلة": 40,
+  "تازربو": 40,
+  "الكفرة": 40,
+  "مساعد": 50,
+  "سبها": 30,
+  "براك الشاطي": 35,
+  "أوباري": 40,
+  "مرزق": 40,
+  "أم الأرانب": 40,
+  "القطرون": 40,
+  "وادي عتبة": 40,
+  "تراغن": 40,
+  "غات": 50,
+  "غريان": 25,
+  "الاصابعة": 25,
+  "الزنتان": 35,
+  "الرجبان": 35,
+  "نالوت": 35,
+  "مزدة": 35,
+  "العربان": 35,
+  "يفرن": 35,
+  "الريانية": 35,
+  "تيجي": 35,
+  "ككلة": 35,
+  "الرحيبات": 35,
+  "جادو": 35,
+  "بدر": 35,
+  "كاباو": 35,
+  "الحوامد": 35,
+  "الجوش": 35,
+  "الشقيقة": 35,
+  "الشويرف": 35,
+  "هون": 30,
+  "ودان": 30,
+  "سوكنة": 30,
+  "زلة": 40,
+  "درج": 45,
+  "سيناون": 45,
+  "وازن": 45,
+  "غدامس": 50
+};
 
-  const cityInput = document.getElementById("city-input");
-  const citiesList = document.getElementById("cities-list");
-  const btnCalc = document.getElementById("btn-calc");
-  const calcResult = document.getElementById("calc-result");
+// تعبئة قائمة المدن تلقائياً في datalist
+const citiesList = document.getElementById("cities-list");
+const cityInput = document.getElementById("city-input");
+const btnCalc = document.getElementById("btn-calc");
+const calcResult = document.getElementById("calc-result");
 
-  if (citiesList) {
-    shippingRates.forEach((item) => {
-      const option = document.createElement("option");
-      option.value = item.city;
-      citiesList.appendChild(option);
-    });
-  }
+if (citiesList) {
+  Object.keys(deliveryPrices).forEach((city) => {
+    const option = document.createElement("option");
+    option.value = city;
+    citiesList.appendChild(option);
+  });
+}
 
-  function calculateShipping() {
-    if (!cityInput || !calcResult) return;
-    const query = cityInput.value.trim();
+// حساب وعرض السعر عند الضغط على الزر
+if (btnCalc) {
+  btnCalc.addEventListener("click", () => {
+    const selectedCity = cityInput.value.trim();
+    calcResult.classList.remove("hidden");
 
-    if (!query) {
-      calcResult.classList.remove("hidden");
-      calcResult.classList.add("not-found");
-      calcResult.innerHTML = "يرجى إدخال أو اختيار اسم المدينة أولاً.";
+    if (!selectedCity) {
+      calcResult.innerHTML = "الرجاء كتابة أو اختيار اسم المدينة أولاً.";
       return;
     }
 
-    const found = shippingRates.find(
-      (item) => item.city === query || item.city.includes(query)
-    );
-
-    calcResult.classList.remove("hidden");
-    if (found) {
-      calcResult.classList.remove("not-found");
-      calcResult.innerHTML = `
-        <strong>المدينة:</strong> ${found.city} &nbsp;|&nbsp;
-        <strong>سعر التوصيل:</strong> <span style="color:#0038B8;font-weight:800;">${found.price}</span> &nbsp;|&nbsp;
-        <strong>المدة المتوقعة:</strong> ${found.days}
-      `;
+    if (deliveryPrices.hasOwnProperty(selectedCity)) {
+      const price = deliveryPrices[selectedCity];
+      calcResult.innerHTML = `سعر التوصيل إلى <strong>${selectedCity}</strong> هو: <strong>${price} د.ل</strong>`;
     } else {
-      calcResult.classList.add("not-found");
-      calcResult.innerHTML = `
-        لم يتم العثور على تسعيرة مسجلة لـ "<strong>${query}</strong>" في القائمة السريعة. يمكنك التواصل معنا مباشرة لتأكيد التغطية والسعر.
-      `;
+      calcResult.innerHTML = "عذراً، المدينة غير موجودة في القائمة. يرجى اختيارها من القائمة المنسدلة.";
     }
-  }
-
-  if (btnCalc) {
-    btnCalc.addEventListener("click", calculateShipping);
-  }
-
-  if (cityInput) {
-    cityInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        calculateShipping();
-      }
-    });
-  }
-});
+  });
+}
