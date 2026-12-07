@@ -269,9 +269,25 @@ document.addEventListener("DOMContentLoaded", () => {
     "غدامس": 50
   };
 
+  function normalizeArabic(text) {
+    return text
+      .trim()
+      .replace(/[أإآا]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/[\u064B-\u065F]/g, "")
+      .replace(/\s+/g, " ")
+      .toLowerCase();
+  }
+
+  const normalizedPriceMap = new Map();
+  Object.entries(deliveryPrices).forEach(([city, price]) => {
+    normalizedPriceMap.set(normalizeArabic(city), { city, price });
+  });
+
   const citiesList = document.getElementById("cities-list");
   const cityInput = document.getElementById("city-input");
-  const btnCalc = document.getElementById("btn-calc");
+  const btnCalcDelivery = document.getElementById("btn-calc-delivery");
   const calcResult = document.getElementById("calc-result");
 
   if (citiesList) {
@@ -284,27 +300,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function calculateDeliveryPrice() {
     if (!cityInput || !calcResult) return;
-    const selectedCity = cityInput.value.trim();
+    const rawCity = cityInput.value.trim();
     calcResult.classList.remove("hidden");
 
-    if (!selectedCity) {
+    if (!rawCity) {
       calcResult.classList.add("not-found");
       calcResult.innerHTML = "الرجاء كتابة أو اختيار اسم المدينة أولاً.";
       return;
     }
 
-    if (Object.prototype.hasOwnProperty.call(deliveryPrices, selectedCity)) {
-      const price = deliveryPrices[selectedCity];
+    const matched = normalizedPriceMap.get(normalizeArabic(rawCity));
+
+    if (matched) {
       calcResult.classList.remove("not-found");
-      calcResult.innerHTML = `سعر التوصيل إلى <strong>${selectedCity}</strong> هو: <strong>${price} د.ل</strong>`;
+      calcResult.innerHTML = `سعر التوصيل إلى <strong>${matched.city}</strong> هو: <strong>${matched.price} د.ل</strong>`;
     } else {
       calcResult.classList.add("not-found");
       calcResult.innerHTML = "عذراً، المدينة غير موجودة في القائمة. يرجى اختيارها من القائمة المنسدلة.";
     }
   }
 
-  if (btnCalc) {
-    btnCalc.addEventListener("click", calculateDeliveryPrice);
+  if (btnCalcDelivery) {
+    btnCalcDelivery.addEventListener("click", calculateDeliveryPrice);
   }
 
   if (cityInput) {
@@ -316,9 +333,3 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
-```[cite: 5]
-
-### خطوات التحقق بعد النسخ
-1. استبدل محتوى ملف `HTML` بالكود الأول واحفظه.
-2. استبدل محتوى ملف `script.js` بالكود الثاني واحفظه.
-3. أعد تحميل الصفحة في المتصفح (`Ctrl + F5`)، ثم انتقل إلى **حاسبة سعر التوصيل الفورية** واكتب مدينة (مثل: `طرابلس المركز` أو `بنغازي`) واضغط **«احسب السعر الآن»** للتأكد من ظهور السعر مباشرة.
