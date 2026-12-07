@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أميال للتوصيل والشحن السريع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= شاشة البوابة الذكية (3 بطاقات) ================= -->
+  <div id="gateway-screen" class="gateway-overlay">
+    <div class="gateway-container">
+      <div class="logo-box">
+        <img src="لوقو شركة اميال.jpg" alt="شعار شركة أميال" class="brand-logo" />
+      </div>
+      <h1 class="gateway-title">أهلاً بك في شركة أميال للتوصيل والشحن السريع</h1>
+      <p class="gateway-subtitle">اختر وجهتك للبدء معنا:</p>
+
+      <div class="gateway-cards">
+        <!-- البطاقة الأولى: تاجر حالي -->
+        <!-- ضع رابط تسجيل الدخول المباشر للمنظومة مكان الرابط الوهمي -->
+        <a href="https://YOUR-SYSTEM-LOGIN-LINK.com" target="_blank" class="gateway-card card-existing">
+          <div class="card-icon">🚀</div>
+          <h2>نعم، أتعامل مع أميال بالفعل</h2>
+          <p>الدخول مباشرة إلى لوحة التحكم ومنظومة الشحن الخاصة بك.</p>
+          <span class="card-btn">دخول للمنظومة &larr;</span>
+        </a>
+
+        <!-- البطاقة الثانية: متجر جديد -->
+        <button id="btn-new-store" class="gateway-card card-new">
+          <div class="card-icon">🛍️</div>
+          <h2>لا، أنا متجر جديد وأريد التجربة</h2>
+          <p>تعرف على طريقة التسجيل، تحميل التطبيق، وخدماتنا للمتاجر.</p>
+          <span class="card-btn">استكشف الخدمات &larr;</span>
+        </button>
+
+        <!-- البطاقة الثالثة: برنامج المستويات التحفيزية -->
+        <button id="btn-tiers-gateway" class="gateway-card card-tiers">
+          <div class="card-icon">🏆</div>
+          <h2>سُلّم النجاح (مستويات التجار)</h2>
+          <p>اكتشف الـ 6 مستويات التحفيزية والمزايا التي تحصل عليها مع زيادة تسليماتك الناجحة.</p>
+          <span class="card-btn">استعرض المستويات &larr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= الصفحة التعريفية للمتاجر ================= -->
+  <div id="main-site" class="main-site hidden">
+    
+    <!-- الشريط العلوي -->
+    <header class="navbar">
+      <div class="container nav-content">
+        <div class="nav-brand">
+          <img src="لوقو شركة اميال.jpg" alt="شعار أميال" class="nav-logo" />
+          <span>أميال للشحن</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#how-to-start">طريقة التسجيل</a>
+          <a href="#why-amyal">لماذا أميال؟</a>
+          <a href="#tiers">المستويات</a>
+          <a href="#calculator">حاسبة التوصيل</a>
+          <a href="#services">خدماتنا</a>
+          <a href="#contact">تواصل معنا</a>
+        </nav>
+        <!-- رابط احتياطي لتسجيل الدخول -->
+        <a href="https://YOUR-SYSTEM-LOGIN-LINK.com" target="_blank" class="btn-login-nav">
+          تسجيل الدخول للمنظومة
+        </a>
+      </div>
+    </header>
+
+    <!-- القسم الترحيبي + شرح التسجيل وتحميل التطبيق -->
+    <section id="how-to-start" class="hero-section">
+      <div class="container hero-content">
+        <span class="badge">شريكك اللوجستي الأسرع في ليبيا</span>
+        <h1>انطلق بمتجرك مع أميال بكل سهولة</h1>
+        <p class="hero-desc">
+          وصّل منتجاتك لزبائنك في أسرع وقت وبأعلى أمان. يمكنك إدارة شحناتك بالكامل عبر تطبيق الهاتف أو من خلال جهاز الكمبيوتر.
+        </p>
+
+        <!-- خطوات التسجيل -->
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>حمّل التطبيق أو افتح المنظومة</h3>
+            <p>اختر تحميل تطبيق أميال على هاتفك (أندرويد أو آيفون) أو استخدم نسخة الويب عبر الكمبيوتر.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>أنشئ حساب متجرك</h3>
+            <p>اضغط على "تسجيل متجر جديد" وأدخل بيانات متجرك ورقم هاتفك لتفعيل الحساب فوراً.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>ابدأ بإرسال طلباتك</h3>
+            <p>أضف شحناتك، تتبعها لحظة بلحظة، واستلم مستحقاتك المالية بكل شفافية.</p>
+          </div>
+        </div>
+
+        <!-- أزرار التحميل وروابط التسجيل -->
+        <div class="download-box">
+          <h3>حمّل تطبيق أميال الآن أو سجّل عبر الكمبيوتر:</h3>
+          <div class="download-buttons">
+            <a href="https://YOUR-ANDROID-APP-LINK.com" target="_blank" class="btn-store btn-android">
+              <span>📱</span> تحميل للأندرويد (Android)
+            </a>
+            <a href="https://YOUR-IOS-APP-LINK.com" target="_blank" class="btn-store btn-ios">
+              <span>🍎</span> تحميل للآيفون (iOS)
+            </a>
+            <a href="https://YOUR-WEB-REGISTER-LINK.com" target="_blank" class="btn-store btn-web">
+              <span>💻</span> التسجيل عبر الكمبيوتر (Web)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم لماذا تختار أميال -->
+    <section id="why-amyal" class="section bg-light">
+      <div class="container">
+        <h2 class="section-title">لماذا تختار أميال؟</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="f-icon">⚡</div>
+            <h3>سرعة التوصيل</h3>
+            <p>التزام تام بمواعيد الاستلام والتسليم داخل وخارج المدن.</p>
+          </div>
+          <div class="feature-card">
+            <div class="f-icon">💰</div>
+            <h3>تحصيل مالي سريع</h3>
+            <p>حوالات مالية منتظمة وشفافة لمستحقات متجرك دون تأخير.</p>
+          </div>
+          <div class="feature-card">
+            <div class="f-icon">📍</div>
+            <h3>تتبع مباشر</h3>
+            <p>راقب حالة كل شحنة لحظة بلحظة من لحظة استلامها حتى التسليم.</p>
+          </div>
+          <div class="feature-card">
+            <div class="f-icon">🎧</div>
+            <h3>دعم فني مخصص</h3>
+            <p>فريق متكامل لمتابعة طلبات التجار وحل أي عقبات فوراً.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم المستويات التحفيزية (6 مستويات) -->
+    <section id="tiers" class="section">
+      <div class="container">
+        <span class="badge">برنامج تحفيز التجار</span>
+        <h2 class="section-title">سُلّم النجاح في أميال.. كلما زاد تسليمك الناجح ارتفعت مزاياك</h2>
+        <p class="section-subtitle">
+          يتم تقييم مستوى متجرك بناءً على <strong>عدد الطلبيات التي يتم تسليمها بنجاح للزبون</strong>، وكلما ارتقيت زادت المزايا والحوافز.
+        </p>
+<section id="tiers" class="section"></section>
+<!-- أداة فحص المستوى التفاعلية -->
+        <div class="tier-checker-box">
+          <h3>حدد وضع متجرك لمعرفة مستواك أو طريقة الوصول:</h3>
+          <div class="checker-tabs">
+            <button type="button" id="tab-existing-tier" class="checker-tab active">
+              أنا متجر حالي (احسب مستواي)
+            </button>
+            <button type="button" id="tab-new-tier" class="checker-tab">
+              أنا متجر جديد (كيف أصل للمستويات؟)
+            </button>
+          </div>
+
+          <!-- خيار المتجر الحالي: حساب المستوى من عدد الطلبيات -->
+          <div id="panel-existing-tier" class="checker-panel">
+            <div class="calc-controls">
+              <div class="input-group">
+                <label for="orders-count">كم عدد الطلبيات التي تم تسليمها بنجاح للزبائن؟</label>
+                <input type="number" id="orders-count" min="0" placeholder="مثال: 150" />
+              </div>
+              <button type="button" id="btn-check-tier" class="btn-calc">احسب مستواي</button>
+            </div>
+            <div id="tier-result" class="calc-result hidden"></div>
+          </div>
+
+          <!-- خيار المتجر الجديد: شرح طريقة الوصول للمستويات -->
+          <div id="panel-new-tier" class="checker-panel hidden">
+            <div class="new-store-guide">
+              <h4>كيف تبدأ وتصل لأعلى المستويات في أميال؟</h4>
+              <ul>
+                <li><strong>1. نقطة البداية:</strong> بمجرد تسجيل متجرك تبدأ تلقائياً في <strong>المستوى المبتدئ</strong>.</li>
+                <li><strong>2. ركّز على التسليم الناجح:</strong> كل طلبية يتم تسليمها للزبون بنجاح ترفع رصيدك نحو المستوى التالي.</li>
+                <li><strong>3. قلّل المرتجعات:</strong> تأكيد بيانات الزبون ورقم هاتفه يضمن سرعة التوصيل ويرفع تصنيفك بسرعة.</li>
+                <li><strong>4. الترقية التلقائية:</strong> عند وصولك للحد المطلوب لكل مستوى، تحصل تلقائياً على مزاياه وأولوياته.</li>
+              </ul>
+              <a href="#how-to-start" class="btn-go-register">سجّل متجرك وابدأ الآن &larr;</a>
+            </div>
+          </div>
+        </div>
+        <div class="tiers-grid">
+          <div class="tier-card tier-starter">
+            <span class="tier-rank">المستوى 1</span>
+            <h3>المبتدئ (نقطة البداية)</h3>
+            <p class="tier-goal">للمتاجر الجديدة وبداية المشوار</p>
+            <p>تفعيل سريع للحساب وإمكانية رفع الطلبات ومتابعتها عبر التطبيق أو الويب.</p>
+          </div>
+
+          <div class="tier-card tier-bronze">
+            <span class="tier-rank">المستوى 2</span>
+            <h3>البرونزي</h3>
+            <p class="tier-goal">بعد تحقيق حد البداية من التسليم الناجح</p>
+            <p>تنظيم أفضل لمواعيد الاستلام ومتابعة واضحة لحالة الشحنات والمرتجعات.</p>
+          </div>
+
+          <div class="tier-card tier-silver">
+            <span class="tier-rank">المستوى 3</span>
+            <h3>الفضي</h3>
+            <p class="tier-goal">مع تصاعد عدد الطلبيات المسلّمة</p>
+            <p>أولوية أعلى في معالجة الطلبات ودعم أسرع لمتابعة الشحنات المتأخرة.</p>
+          </div>
+
+          <div class="tier-card tier-gold">
+            <span class="tier-rank">المستوى 4</span>
+            <h3>الذهبي</h3>
+            <p class="tier-goal">للمتاجر ذات النشاط المستمر والمرتفع</p>
+            <p>مزايا إضافية في المتابعة والتنسيق المالي وحوافز مخصصة للشركاء النشطين.</p>
+          </div>
+
+          <div class="tier-card tier-platinum">
+            <span class="tier-rank">المستوى 5</span>
+            <h3>البلاتيني</h3>
+            <p class="tier-goal">لحجم تسليم كبير ومستقر</p>
+            <p>تنسيق تشغيلي متقدم وأولوية خاصة في فترات الذروة والمواسم.</p>
+          </div>
+
+          <div class="tier-card tier-diamond">
+            <span class="tier-rank">المستوى 6</span>
+            <h3>النخبة (الماسي)</h3>
+            <p class="tier-goal">أعلى مستوى لأبطال التسليم الناجح</p>
+            <p>أقصى درجات الأولوية والامتيازات الحصرية لشركاء النجاح في أميال.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- حاسبة التوصيل الفورية -->
+    <section id="calculator" class="section bg-light">
+      <div class="container">
+        <span class="badge">أداة سريعة للتجار</span>
+        <h2 class="section-title">حاسبة سعر التوصيل الفورية</h2>
+        <p class="section-subtitle">
+          اكتب اسم المدينة أو اخترها من القائمة لمعرفة تكلفة التوصيل مباشرة دون انتظار خدمة العملاء.
+        </p>
+
+        <div class="calc-box">
+          <div class="calc-controls">
+            <div class="input-group">
+              <label for="city-input">المدينة / المنطقة</label>
+              <input
+                type="text"
+                id="city-input"
+                list="cities-list"
+                placeholder="مثال: طرابلس، بنغازي، مصراتة، الزاوية..."
+                autocomplete="off"
+              />
+              <datalist id="cities-list"></datalist>
+            </div>
+            <button type="button" id="btn-calc" class="btn-calc">احسب السعر الآن</button>
+          </div>
+
+          <div id="calc-result" class="calc-result hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم خدماتنا -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="section-title">خدماتنا اللوجستية</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <h3>التوصيل السريع داخل المدن</h3>
+            <p>توصيل طلبات المتاجر الإلكترونية في نفس اليوم أو اليوم التالي.</p>
+          </div>
+          <div class="service-card">
+            <h3>الشحن بين المدن والمناطق</h3>
+            <p>تغطية شاملة وآمنة لمختلف المدن والمناطق الليبية.</p>
+          </div>
+          <div class="service-card">
+            <h3>الدفع عند الاستلام (COD)</h3>
+            <p>تحصيل قيمة الطلبات من الزبائن وإيداعها في حسابك بانتظام.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer id="contact" class="footer">
+      <div class="container footer-content">
+        <div class="footer-brand">
+          <img src="لوقو شركة اميال.jpg" alt="شعار أميال" class="footer-logo" />
+          <p>شركة أميال للتوصيل والشحن السريع — شريكك الموثوق لنجاح متجرك.</p>
+        </div>
+        <div class="footer-links">
+          <h4>تواصل معنا</h4>
+          <p>واتساب خدمة التجار: <a href="https://wa.me/218XXXXXXXXX" target="_blank">اضغط هنا للمراسلة</a></p>
+          <p>البريد الإلكتروني: info@amyal.ly</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 شركة أميال للتوصيل والشحن السريع. جميع الحقوق محفوظة.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html> 
