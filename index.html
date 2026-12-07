@@ -22,10 +22,7 @@
 
       <div class="gateway-cards">
         <!-- البطاقة الأولى: تاجر حالي -->
-        <!-- ضع رابط تسجيل الدخول المباشر للمنظومة مكان الرابط الوهمي -->
-<a href="https://portal.amyal.ly/login" class="gateway-card card-existing">
-  تسجيل الدخول إلى المنظومة
-</a>
+        <a href="https://portal.amyal.ly/login" class="gateway-card card-existing">
           <div class="card-icon">🚀</div>
           <h2>نعم، أتعامل مع أميال بالفعل</h2>
           <p>الدخول مباشرة إلى لوحة التحكم ومنظومة الشحن الخاصة بك.</p>
@@ -33,7 +30,7 @@
         </a>
 
         <!-- البطاقة الثانية: متجر جديد -->
-        <button id="btn-new-store" class="gateway-card card-new">
+        <button type="button" id="btn-new-store" class="gateway-card card-new">
           <div class="card-icon">🛍️</div>
           <h2>لا، أنا متجر جديد وأريد التجربة</h2>
           <p>تعرف على طريقة التسجيل، تحميل التطبيق، وخدماتنا للمتاجر.</p>
@@ -41,7 +38,7 @@
         </button>
 
         <!-- البطاقة الثالثة: برنامج المستويات التحفيزية -->
-        <button id="btn-tiers-gateway" class="gateway-card card-tiers">
+        <button type="button" id="btn-tiers-gateway" class="gateway-card card-tiers">
           <div class="card-icon">🏆</div>
           <h2>سُلّم النجاح (مستويات التجار)</h2>
           <p>اكتشف الـ 6 مستويات التحفيزية والمزايا التي تحصل عليها مع زيادة تسليماتك الناجحة.</p>
@@ -53,7 +50,7 @@
 
   <!-- ================= الصفحة التعريفية للمتاجر ================= -->
   <div id="main-site" class="main-site hidden">
-    
+
     <!-- الشريط العلوي -->
     <header class="navbar">
       <div class="container nav-content">
@@ -70,7 +67,7 @@
           <a href="#contact">تواصل معنا</a>
         </nav>
         <!-- رابط احتياطي لتسجيل الدخول -->
-        <a href="https://portal.amyal.ly/login" target="_blank" class="btn-login-nav">
+        <a href="https://portal.amyal.ly/login" target="_blank" rel="noopener noreferrer" class="btn-login-nav">
           تسجيل الدخول للمنظومة
         </a>
       </div>
@@ -104,23 +101,24 @@
           </div>
         </div>
 
-<!-- أزرار التحميل وروابط التسجيل -->
-<div class="download-box">
-  <h3>حمّل تطبيق أميال الآن أو سجّل عبر الكمبيوتر</h3>
-  <div class="download-buttons">
-    <a href="https://play.google.com/store/apps/details?id=com.amyal.customerapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn-store btn-android">
-      <span>📱</span> تحميل للأندرويد (Android)
-    </a>
+        <!-- أزرار التحميل وروابط التسجيل -->
+        <div class="download-box">
+          <h3>حمّل تطبيق أميال الآن أو سجّل عبر الكمبيوتر</h3>
+          <div class="download-buttons">
+            <a href="https://play.google.com/store/apps/details?id=com.amyal.customerapp&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="btn-store btn-android">
+              <span>📱</span> تحميل للأندرويد (Android)
+            </a>
 
-    <a href="https://apps.apple.com/us/app/amyal-أميال/id6754396257" target="_blank" rel="noopener noreferrer" class="btn-store btn-ios">
-      <span>🍎</span> تحميل للآيفون (iOS)
-    </a>
+            <a href="https://apps.apple.com/us/app/amyal-أميال/id6754396257" target="_blank" rel="noopener noreferrer" class="btn-store btn-ios">
+              <span>🍎</span> تحميل للآيفون (iOS)
+            </a>
 
-    <a href="https://portal.amyal.ly/login" target="_blank" rel="noopener noreferrer" class="btn-store btn-web">
-      <span>💻</span> التسجيل عبر الكمبيوتر (Web)
-    </a>
-  </div>
-</div>
+            <a href="https://portal.amyal.ly/login" target="_blank" rel="noopener noreferrer" class="btn-store btn-web">
+              <span>💻</span> التسجيل عبر الكمبيوتر (Web)
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- قسم لماذا تختار أميال -->
@@ -160,8 +158,8 @@
         <p class="section-subtitle">
           يتم تقييم مستوى متجرك بناءً على <strong>عدد الطلبيات التي يتم تسليمها بنجاح للزبون</strong>، وكلما ارتقيت زادت المزايا والحوافز.
         </p>
-<section id="tiers" class="section"></section>
-<!-- أداة فحص المستوى التفاعلية -->
+
+        <!-- أداة فحص المستوى التفاعلية -->
         <div class="tier-checker-box">
           <h3>حدد وضع متجرك لمعرفة مستواك أو طريقة الوصول:</h3>
           <div class="checker-tabs">
@@ -199,6 +197,7 @@
             </div>
           </div>
         </div>
+
         <div class="tiers-grid">
           <div class="tier-card tier-starter">
             <span class="tier-rank">المستوى 1</span>
@@ -305,7 +304,7 @@
         </div>
         <div class="footer-links">
           <h4>تواصل معنا</h4>
-          <p>واتساب خدمة التجار: <a href="https://wa.me/218XXXXXXXXX" target="_blank">اضغط هنا للمراسلة</a></p>
+          <p>واتساب خدمة التجار: <a href="https://wa.me/218XXXXXXXXX" target="_blank" rel="noopener noreferrer">اضغط هنا للمراسلة</a></p>
           <p>البريد الإلكتروني: info@amyal.ly</p>
         </div>
       </div>
@@ -318,4 +317,4 @@
 
   <script src="script.js"></script>
 </body>
-</html> 
+</html>
