@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const tiersSection = document.getElementById("tiers");
 
   // الانتقال عند الضغط على "أنا متجر جديد"
-  if (btnNewStore) {
+  if (btnNewStore && gatewayScreen && mainSite) {
     btnNewStore.addEventListener("click", () => {
       gatewayScreen.classList.add("fade-out");
       setTimeout(() => {
@@ -16,6 +16,21 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 400);
     });
   }
+
+  // الانتقال عند الضغط على "سُلّم النجاح (مستويات التجار)"
+  if (btnTiersGateway && gatewayScreen && mainSite) {
+    btnTiersGateway.addEventListener("click", () => {
+      gatewayScreen.classList.add("fade-out");
+      setTimeout(() => {
+        gatewayScreen.classList.add("hidden");
+        mainSite.classList.remove("hidden");
+        if (tiersSection) {
+          tiersSection.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 400);
+    });
+  }
+
   // ================= أداة فحص مستوى التاجر =================
   const tabExistingTier = document.getElementById("tab-existing-tier");
   const tabNewTier = document.getElementById("tab-new-tier");
@@ -26,7 +41,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const tierResult = document.getElementById("tier-result");
   const tierCards = document.querySelectorAll(".tier-card");
 
-  // حدود المستويات (عدّل الأرقام حسب سياسة شركة أميال)
   const tierLevels = [
     { name: "المستوى 1: المبتدئ", min: 0, max: 49, index: 0 },
     { name: "المستوى 2: البرونزي", min: 50, max: 199, index: 1 },
@@ -36,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { name: "المستوى 6: النخبة (الماسي)", min: 2500, max: Infinity, index: 5 }
   ];
 
-  if (tabExistingTier && tabNewTier) {
+  if (tabExistingTier && tabNewTier && panelExistingTier && panelNewTier) {
     tabExistingTier.addEventListener("click", () => {
       tabExistingTier.classList.add("active");
       tabNewTier.classList.remove("active");
@@ -67,7 +81,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const currentTier = tierLevels.find((t) => count >= t.min && count <= t.max);
     const nextTier = tierLevels[currentTier.index + 1];
 
-    // إزالة التمييز السابق وتمييز بطاقة المستوى الحالي
     tierCards.forEach((card) => card.classList.remove("active-tier"));
     if (tierCards[currentTier.index]) {
       tierCards[currentTier.index].classList.add("active-tier");
@@ -101,22 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // الانتقال عند الضغط على "سُلّم النجاح (مستويات التجار)"
-  if (btnTiersGateway) {
-    btnTiersGateway.addEventListener("click", () => {
-      gatewayScreen.classList.add("fade-out");
-      setTimeout(() => {
-        gatewayScreen.classList.add("hidden");
-        mainSite.classList.remove("hidden");
-        if (tiersSection) {
-          tiersSection.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 400);
-    });
-  }
-
-document.addEventListener("DOMContentLoaded", () => {
-  // قائمة أسعار التوصيل - شركة أميال
+  // ================= حاسبة سعر التوصيل الفورية =================
   const deliveryPrices = {
     "طرابلس المركز": 10,
     "النوفليين": 10,
@@ -276,7 +274,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnCalc = document.getElementById("btn-calc");
   const calcResult = document.getElementById("calc-result");
 
-  // تعبئة قائمة المدن تلقائياً
   if (citiesList) {
     Object.keys(deliveryPrices).forEach((city) => {
       const option = document.createElement("option");
@@ -285,24 +282,43 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // حساب وعرض السعر عند الضغط على الزر
-  if (btnCalc && cityInput && calcResult) {
-    btnCalc.addEventListener("click", () => {
-      const selectedCity = cityInput.value.trim();
-      calcResult.classList.remove("hidden");
+  function calculateDeliveryPrice() {
+    if (!cityInput || !calcResult) return;
+    const selectedCity = cityInput.value.trim();
+    calcResult.classList.remove("hidden");
 
-      if (!selectedCity) {
-        calcResult.textContent = "الرجاء كتابة أو اختيار اسم المدينة أولاً.";
-        return;
-      }
+    if (!selectedCity) {
+      calcResult.classList.add("not-found");
+      calcResult.innerHTML = "الرجاء كتابة أو اختيار اسم المدينة أولاً.";
+      return;
+    }
 
-      if (Object.prototype.hasOwnProperty.call(deliveryPrices, selectedCity)) {
-        const price = deliveryPrices[selectedCity];
-        calcResult.innerHTML = `سعر التوصيل إلى <strong>${selectedCity}</strong> هو: <strong>${price} د.ل</strong>`;
-      } else {
-        calcResult.textContent = "عذراً، المدينة غير موجودة في القائمة. يرجى اختيارها من القائمة المنسدلة.";
+    if (Object.prototype.hasOwnProperty.call(deliveryPrices, selectedCity)) {
+      const price = deliveryPrices[selectedCity];
+      calcResult.classList.remove("not-found");
+      calcResult.innerHTML = `سعر التوصيل إلى <strong>${selectedCity}</strong> هو: <strong>${price} د.ل</strong>`;
+    } else {
+      calcResult.classList.add("not-found");
+      calcResult.innerHTML = "عذراً، المدينة غير موجودة في القائمة. يرجى اختيارها من القائمة المنسدلة.";
+    }
+  }
+
+  if (btnCalc) {
+    btnCalc.addEventListener("click", calculateDeliveryPrice);
+  }
+
+  if (cityInput) {
+    cityInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        calculateDeliveryPrice();
       }
     });
   }
 });
 ```[cite: 5]
+
+### خطوات التحقق بعد النسخ
+1. استبدل محتوى ملف `HTML` بالكود الأول واحفظه.
+2. استبدل محتوى ملف `script.js` بالكود الثاني واحفظه.
+3. أعد تحميل الصفحة في المتصفح (`Ctrl + F5`)، ثم انتقل إلى **حاسبة سعر التوصيل الفورية** واكتب مدينة (مثل: `طرابلس المركز` أو `بنغازي`) واضغط **«احسب السعر الآن»** للتأكد من ظهور السعر مباشرة.
