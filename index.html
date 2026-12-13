@@ -15,7 +15,7 @@
   <div id="gateway-screen" class="gateway-overlay">
     <div class="gateway-container">
       <div class="logo-box">
-        <img src="imges\لوقو شركة اميال.jpg" alt="شعار شركة أميال" class="brand-logo" />
+        <img src="images/لوقو شركة اميال.jpg" alt="شعار شركة أميال" class="brand-logo" />
       </div>
       <h1 class="gateway-title">أهلاً بك في شركة أميال للتوصيل والشحن السريع</h1>
       <p class="gateway-subtitle">اختر وجهتك للبدء معنا:</p>
@@ -55,23 +55,157 @@
     <header class="navbar">
       <div class="container nav-content">
         <div class="nav-brand">
-          <img src="images\لوقو شركة اميال.jpg" alt="شعار أميال" class="nav-logo" />
+          <img src="images/لوقو شركة اميال.jpg" alt="شعار أميال" class="nav-logo" />
           <span>أميال للشحن</span>
         </div>
         <nav class="nav-links">
+          <a href="#ecosystem">منظومة أميال</a>
           <a href="#how-to-start">طريقة التسجيل</a>
           <a href="#why-amyal">لماذا أميال؟</a>
           <a href="#tiers">المستويات</a>
           <a href="#calculator">حاسبة التوصيل</a>
-          <a href="#services">خدماتنا</a>
           <a href="#contact">تواصل معنا</a>
         </nav>
-        <!-- رابط احتياطي لتسجيل الدخول -->
         <a href="https://portal.amyal.ly/login" target="_blank" rel="noopener noreferrer" class="btn-login-nav">
           تسجيل الدخول للمنظومة
         </a>
       </div>
     </header>
+
+    <!-- ================= قسم منظومة أميال التفاعلية (الجديد) ================= -->
+    <section id="ecosystem" class="ecosystem-section">
+      <div class="container">
+        <div class="ecosystem-header">
+          <span class="badge">تصفح تفاعلي غير تقليدي</span>
+          <h1 class="section-title">منظومة أميال اللوجستية المتكاملة</h1>
+          <p class="section-subtitle">
+            اضغط على أي محطة في الخريطة أدناه للانتقال مباشرة إلى تفاصيل الخدمة وكيف تدعم نمو متجرك
+          </p>
+        </div>
+
+        <!-- حاوية الصورة والنقاط التفاعلية -->
+        <div class="ecosystem-map-wrapper">
+          <img src="images/منظومة اميال.webp" alt="منظومة أميال اللوجستية" class="ecosystem-image" />
+
+          <!-- 1. المتجر الإلكتروني (يسار أعلى) -->
+          <button type="button" class="eco-hotspot" style="top: 37%; left: 27.5%;" data-target="detail-ecommerce" aria-label="المتجر الإلكتروني">
+            <span class="pulse-ring"></span>
+            <span class="hotspot-badge">اضغط للتفاصيل</span>
+          </button>
+
+          <!-- 2. مستودعات التخزين (يسار وسط) -->
+          <button type="button" class="eco-hotspot" style="top: 41.5%; left: 13%;" data-target="detail-fulfillment" aria-label="مستودعات التخزين">
+            <span class="pulse-ring"></span>
+            <span class="hotspot-badge">اضغط للتفاصيل</span>
+          </button>
+
+          <!-- 3. مركز العمليات (يسار أسفل) -->
+          <button type="button" class="eco-hotspot" style="top: 61.5%; left: 12.5%;" data-target="detail-operations" aria-label="مركز العمليات">
+            <span class="pulse-ring"></span>
+            <span class="hotspot-badge">اضغط للتفاصيل</span>
+          </button>
+
+          <!-- 4. المركز الرئيسي AMYAL LOGISTICS (الوسط) -->
+          <button type="button" class="eco-hotspot hotspot-main" style="top: 49.5%; left: 49.5%;" data-target="detail-flagship" aria-label="المركز الرئيسي لأميال">
+            <span class="pulse-ring"></span>
+            <span class="hotspot-badge">المركز الرئيسي</span>
+          </button>
+
+          <!-- 5. فرز وتوزيع (يمين أعلى) -->
+          <button type="button" class="eco-hotspot" style="top: 34.5%; left: 72.5%;" data-target="detail-sorting" aria-label="فرز وتوزيع">
+            <span class="pulse-ring"></span>
+            <span class="hotspot-badge">اضغط للتفاصيل</span>
+          </button>
+
+          <!-- 6. توصيل للمنازل (يمين وسط) -->
+          <button type="button" class="eco-hotspot" style="top: 41.5%; left: 86.5%;" data-target="detail-lastmile" aria-label="توصيل للمنازل">
+            <span class="pulse-ring"></span>
+            <span class="hotspot-badge">اضغط للتفاصيل</span>
+          </button>
+
+          <!-- 7. خزائن ذكية (يمين أسفل) -->
+          <button type="button" class="eco-hotspot" style="top: 61.5%; left: 86%;" data-target="detail-lockers" aria-label="خزائن ذكية">
+            <span class="pulse-ring"></span>
+            <span class="hotspot-badge">اضغط للتفاصيل</span>
+          </button>
+        </div>
+
+        <!-- بطاقات شرح المناطق (يرتفع/ينتقل إليها الزائر عند الضغط على الخريطة) -->
+        <div class="ecosystem-details-grid">
+          <article id="detail-ecommerce" class="eco-detail-card">
+            <div class="eco-card-header">
+              <span class="eco-tag">E-Commerce</span>
+              <h3>1. ربط المتجر الإلكتروني</h3>
+            </div>
+            <p>
+              اربط متجرك أو أضف طلباتك بضغطة زر عبر التطبيق أو الويب، ليتم استلام إشعار الشحنة وتجهيز بوليصة الشحن فوراً دون إدخال يدوي متكرر.
+            </p>
+            <a href="#how-to-start" class="eco-link">ابدأ بربط متجرك الآن &larr;</a>
+          </article>
+
+          <article id="detail-fulfillment" class="eco-detail-card">
+            <div class="eco-card-header">
+              <span class="eco-tag">Fulfillment</span>
+              <h3>2. مستودعات التخزين والتجهيز</h3>
+            </div>
+            <p>
+              نوفر حلول تخزين آمنة ومنظمة لبضائع التجار، مع تجهيز وتغليف الطلبات فور ورودها لتقليل وقت الانتظار وتسريع خروج الشحنة.
+            </p>
+          </article>
+
+          <article id="detail-operations" class="eco-detail-card">
+            <div class="eco-card-header">
+              <span class="eco-tag">Operations Center</span>
+              <h3>3. مركز العمليات والمتابعة</h3>
+            </div>
+            <p>
+              غرفة عمليات تتابع حركة المناديب والطرود لحظة بلحظة، وتنسّق مع التجار والزبائن لتقليل المرتجعات وضمان أعلى نسبة تسليم ناجح.
+            </p>
+          </article>
+
+          <article id="detail-flagship" class="eco-detail-card eco-card-featured">
+            <div class="eco-card-header">
+              <span class="eco-tag">Flagship Hub</span>
+              <h3>4. منظومة أميال المركزية</h3>
+            </div>
+            <p>
+              نقطة الارتكاز التي تجمع الاستلام، التتبع الذكي، والتحصيل المالي المنتظم (COD) في منظومة واحدة تضمن سرعة التوصيل ودقة الحسابات.
+            </p>
+          </article>
+
+          <article id="detail-sorting" class="eco-detail-card">
+            <div class="eco-card-header">
+              <span class="eco-tag">Sorting Hub</span>
+              <h3>5. مراكز الفرز والتوزيع</h3>
+            </div>
+            <p>
+              فرز آلي ومنظم للشحنات حسب المدن والمناطق الجغرافية في ليبيا، مما يضمن توجيه كل طرد إلى المسار الأسرع والأقرب للزبون.
+            </p>
+          </article>
+
+          <article id="detail-lastmile" class="eco-detail-card">
+            <div class="eco-card-header">
+              <span class="eco-tag">Last-Mile Delivery</span>
+              <h3>6. التوصيل السريع للمنازل</h3>
+            </div>
+            <p>
+              أسطول توصيل محترف يصل إلى باب منزل الزبون داخل المدن وبين المناطق الليبية مع إشعارات حالة مباشرة وتحصيل آمن.
+            </p>
+            <a href="#calculator" class="eco-link">احسب سعر التوصيل لمدينتك &larr;</a>
+          </article>
+
+          <article id="detail-lockers" class="eco-detail-card">
+            <div class="eco-card-header">
+              <span class="eco-tag">Smart Lockers</span>
+              <h3>7. خيارات الاستلام المرنة والخزائن الذكية</h3>
+            </div>
+            <p>
+              مرونة عالية في استلام الطرود في الوقت والمكان المناسب للزبون، لتقليل محاولات التسليم الفاشلة ورفع رضا عملاء متجرك.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <!-- القسم الترحيبي + شرح التسجيل وتحميل التطبيق -->
     <section id="how-to-start" class="hero-section">
@@ -159,7 +293,6 @@
           يتم تقييم مستوى متجرك بناءً على <strong>عدد الطلبيات التي يتم تسليمها بنجاح للزبون</strong>، وكلما ارتقيت زادت المزايا والحوافز.
         </p>
 
-        <!-- أداة فحص المستوى التفاعلية -->
         <div class="tier-checker-box">
           <h3>حدد وضع متجرك لمعرفة مستواك أو طريقة الوصول:</h3>
           <div class="checker-tabs">
@@ -171,7 +304,6 @@
             </button>
           </div>
 
-          <!-- خيار المتجر الحالي: حساب المستوى من عدد الطلبيات -->
           <div id="panel-existing-tier" class="checker-panel">
             <div class="calc-controls">
               <div class="input-group">
@@ -183,7 +315,6 @@
             <div id="tier-result" class="calc-result hidden"></div>
           </div>
 
-          <!-- خيار المتجر الجديد: شرح طريقة الوصول للمستويات -->
           <div id="panel-new-tier" class="checker-panel hidden">
             <div class="new-store-guide">
               <h4>كيف تبدأ وتصل لأعلى المستويات في أميال؟</h4>
@@ -274,32 +405,11 @@
       </div>
     </section>
 
-    <!-- قسم خدماتنا -->
-    <section id="services" class="section">
-      <div class="container">
-        <h2 class="section-title">خدماتنا اللوجستية</h2>
-        <div class="services-grid">
-          <div class="service-card">
-            <h3>التوصيل السريع داخل المدن</h3>
-            <p>توصيل طلبات المتاجر الإلكترونية في نفس اليوم أو اليوم التالي.</p>
-          </div>
-          <div class="service-card">
-            <h3>الشحن بين المدن والمناطق</h3>
-            <p>تغطية شاملة وآمنة لمختلف المدن والمناطق الليبية.</p>
-          </div>
-          <div class="service-card">
-            <h3>الدفع عند الاستلام (COD)</h3>
-            <p>تحصيل قيمة الطلبات من الزبائن وإيداعها في حسابك بانتظام.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- تذييل الصفحة -->
     <footer id="contact" class="footer">
       <div class="container footer-content">
         <div class="footer-brand">
-          <img src="images\لوقو شركة اميال.jpg" alt="شعار أميال" class="footer-logo" />
+          <img src="images/لوقو شركة اميال.jpg" alt="شعار أميال" class="footer-logo" />
           <p>شركة أميال للتوصيل والشحن السريع — شريكك الموثوق لنجاح متجرك.</p>
         </div>
         <div class="footer-links">
