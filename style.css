@@ -9,18 +9,20 @@
   --text-muted: #475569;
   --bg-light: #F4F7FC;
   --white: #FFFFFF;
-  
+
   /* ظلال احترافية متعددة الطبقات */
   --shadow-sm: 0 4px 12px rgba(0, 56, 184, 0.05);
   --shadow-md: 0 12px 30px -5px rgba(0, 56, 184, 0.1), 0 4px 10px -3px rgba(0, 0, 0, 0.04);
   --shadow-lg: 0 25px 50px -12px rgba(0, 27, 94, 0.25);
   --shadow-glow: 0 10px 30px rgba(255, 224, 0, 0.3);
-  
+
   /* حركة فيزيائية ناعمة */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -28,6 +30,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
@@ -233,7 +236,7 @@ body {
 
 /* ================= الشريط العلوي (Glassmorphism Sticky Nav) ================= */
 .navbar {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(0, 56, 184, 0.08);
@@ -271,14 +274,15 @@ body {
 
 .nav-links {
   display: flex;
-  gap: 28px;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 
 .nav-links a {
   text-decoration: none;
   color: var(--text-dark);
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   position: relative;
   padding: 6px 0;
   transition: color 0.25s ease;
@@ -321,9 +325,198 @@ body {
   box-shadow: 0 10px 22px rgba(0, 56, 184, 0.32);
 }
 
+/* ================= منظومة أميال اللوجستية التفاعلية ================= */
+.ecosystem-section {
+  padding: 70px 0 65px;
+  background: radial-gradient(circle at top center, #EBF2FF 0%, #F8FAFC 55%, var(--white) 100%);
+  position: relative;
+}
+
+.ecosystem-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.ecosystem-header .badge {
+  display: table;
+  margin: 0 auto 14px;
+}
+
+.ecosystem-map-wrapper {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto 44px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--white);
+  border: 2px solid rgba(0, 56, 184, 0.12);
+  box-shadow: var(--shadow-lg);
+}
+
+.ecosystem-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.eco-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.eco-hotspot:hover,
+.eco-hotspot:focus-visible {
+  transform: translate(-50%, -50%) scale(1.12);
+  outline: none;
+}
+
+.pulse-ring {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  border: 2.5px solid var(--primary);
+  box-shadow: 0 0 0 3px var(--accent);
+  animation: amyalPulse 1.9s infinite var(--ease-out-expo);
+}
+
+.hotspot-main .pulse-ring {
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 224, 0, 0.45);
+  border-color: var(--primary-dark);
+}
+
+.hotspot-badge {
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  border: 1px solid rgba(255, 224, 0, 0.45);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s var(--ease-out-expo);
+  box-shadow: var(--shadow-md);
+}
+
+.eco-hotspot:hover .hotspot-badge,
+.eco-hotspot:focus-visible .hotspot-badge {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@keyframes amyalPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.95;
+  }
+  75% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.ecosystem-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 22px;
+}
+
+.eco-detail-card {
+  background: var(--white);
+  border: 1px solid rgba(0, 56, 184, 0.08);
+  border-top: 4px solid var(--primary);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 96px;
+  transition: all 0.35s var(--ease-out-expo);
+}
+
+.eco-detail-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.eco-card-featured {
+  background: linear-gradient(180deg, #EFF6FF 0%, var(--white) 45%);
+  border-top-color: var(--primary-dark);
+}
+
+.eco-card-header {
+  margin-bottom: 10px;
+}
+
+.eco-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  background: var(--accent);
+  padding: 2px 11px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.eco-detail-card h3 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.eco-detail-card p {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+}
+
+.eco-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.eco-link:hover {
+  color: var(--primary-dark);
+  transform: translateX(-4px);
+}
+
+.eco-detail-card.is-active-target {
+  border-color: var(--primary);
+  border-top-color: var(--accent);
+  box-shadow: var(--shadow-lg), 0 0 0 4px var(--accent-glow);
+  transform: translateY(-6px) scale(1.015);
+}
+
 /* ================= القسم الرئيسي وخطوات التسجيل ================= */
 .hero-section {
-  background: radial-gradient(circle at top center, #EBF2FF 0%, #F8FAFC 50%, #FFFFFF 100%);
+  background: radial-gradient(circle at top center, #EBF2FF 0%, #F8FAFC 50%, var(--white) 100%);
   padding: 80px 0 70px;
   text-align: center;
   position: relative;
@@ -515,13 +708,15 @@ body {
   font-size: 1.08rem;
 }
 
-.features-grid, .services-grid {
+.features-grid,
+.services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 24px;
 }
 
-.feature-card, .service-card {
+.feature-card,
+.service-card {
   background: var(--white);
   padding: 32px 24px;
   border-radius: 20px;
@@ -531,7 +726,8 @@ body {
   transition: all 0.35s var(--ease-out-expo);
 }
 
-.feature-card:hover, .service-card:hover {
+.feature-card:hover,
+.service-card:hover {
   transform: translateY(-8px);
   box-shadow: var(--shadow-md);
   border-color: rgba(0, 56, 184, 0.18);
@@ -555,7 +751,8 @@ body {
   transform: scale(1.1) rotate(-4deg);
 }
 
-.feature-card h3, .service-card h3 {
+.feature-card h3,
+.service-card h3 {
   color: var(--primary);
   font-weight: 800;
   margin-bottom: 10px;
@@ -619,14 +816,14 @@ body {
   color: var(--text-muted);
 }
 
-.tier-starter  { border-top-color: #64748B; }
-.tier-bronze   { border-top-color: #D97706; }
-.tier-silver   { border-top-color: #94A3B8; }
-.tier-gold     { border-top-color: #EAB308; background: linear-gradient(180deg, #FEFCE8 0%, #FFFFFF 35%); }
-.tier-platinum { border-top-color: #0284C7; background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 35%); }
-.tier-diamond  {
+.tier-starter { border-top-color: #64748B; }
+.tier-bronze { border-top-color: #D97706; }
+.tier-silver { border-top-color: #94A3B8; }
+.tier-gold { border-top-color: #EAB308; background: linear-gradient(180deg, #FEFCE8 0%, var(--white) 35%); }
+.tier-platinum { border-top-color: #0284C7; background: linear-gradient(180deg, #F0F9FF 0%, var(--white) 35%); }
+.tier-diamond {
   border-top-color: var(--primary);
-  background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 45%);
+  background: linear-gradient(180deg, #EFF6FF 0%, var(--white) 45%);
   box-shadow: 0 12px 30px rgba(0, 56, 184, 0.12);
 }
 
@@ -873,8 +1070,16 @@ body {
   .hero-section h1 {
     font-size: 2rem;
   }
-  .section {
+  .section,
+  .ecosystem-section {
     padding: 55px 0;
+  }
+  .eco-hotspot {
+    width: 30px;
+    height: 30px;
+  }
+  .hotspot-badge {
+    display: none;
   }
   .calc-controls {
     flex-direction: column;
