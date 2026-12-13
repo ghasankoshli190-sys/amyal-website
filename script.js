@@ -31,6 +31,34 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ================= تفاعل خريطة منظومة أميال اللوجستية =================
+  const ecoHotspots = document.querySelectorAll(".eco-hotspot[data-target]");
+  const ecoDetailCards = document.querySelectorAll(".eco-detail-card");
+  let highlightTimer = null;
+
+  ecoHotspots.forEach((hotspot) => {
+    hotspot.addEventListener("click", () => {
+      const targetId = hotspot.getAttribute("data-target");
+      const targetCard = document.getElementById(targetId);
+      if (!targetCard) return;
+
+      targetCard.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+      ecoDetailCards.forEach((card) => card.classList.remove("is-active-target"));
+      targetCard.classList.add("is-active-target");
+
+      if (highlightTimer) {
+        clearTimeout(highlightTimer);
+      }
+      highlightTimer = setTimeout(() => {
+        targetCard.classList.remove("is-active-target");
+      }, 2400);
+    });
+  });
+
   // ================= أداة فحص مستوى التاجر =================
   const tabExistingTier = document.getElementById("tab-existing-tier");
   const tabNewTier = document.getElementById("tab-new-tier");
